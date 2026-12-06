@@ -16,7 +16,7 @@
 
 # Version dieser Vorlage, auf der das Produkt-Repo basiert.
 # Wird bei jedem Template-Upgrade aktualisiert (siehe MIGRATIONS.md).
-heimeliq-template-version = "0.10.1"
+heimeliq-template-version = "0.11.0"
 
 # Version dieses Produkts (SemVer).
 # Erhöhen bei: PATCH = Doku-Fixes, MINOR = neue Optionen, MAJOR = Konstruktionsänderung.
@@ -101,15 +101,16 @@ status = []                            # "draft" | "published" | "archived"
 # Werte dürfen sich unterscheiden.
 #
 # `reference` verweist auf die `id` einer Option und bestimmt, welche Variante
-# im Repo ausgerechnet und committet vorliegt (docs/de/build-guide.md,
-# docs/de/bom.md) und welche die okh.toml unter `outer-dimensions` beschreibt.
+# gebaut und dokumentiert ist (docs/de/build-guide.md, docs/de/bom.md) und
+# welche die okh.toml unter `outer-dimensions` beschreibt. Weitere Varianten
+# bekommen keine eigene Stückliste und keine eigene Bauanleitung.
 # Nicht implizit die erste Option.
 #
 # Die Schlüssel in `parameter` sind IDENTISCH mit den Alias-Namen der Zellen
 # im FreeCAD-Spreadsheet. Das ist die Kopplung zwischen CAD und Doku: derselbe
 # Name adressiert dieselbe Größe in beiden Welten. Hier stehen nur die freien
-# EINGANGSWERTE – Bauteilmaße und Stückzahlen leitet der Generator daraus ab
-# und werden nicht doppelt gepflegt. Eine Anzahl ist dabei eine Zahl wie jede
+# EINGANGSWERTE – Bauteilmaße und Stückzahlen folgen im Modell daraus
+# und werden hier nicht doppelt gepflegt. Eine Anzahl ist dabei eine Zahl wie jede
 # andere: `FaecherMitte = 4` ist ein gültiger Parameter, und damit ändert sich
 # die Zahl der Fachböden zwischen Varianten, ohne die Sperre zu verletzen.
 #
@@ -171,12 +172,13 @@ parts = ["A001.S001"]                  # FIXME: alle Bauteil-IDs dieser Variante
 # `optional = true` markiert eine Baugruppe als Erweiterung (= später im Shop
 # als optionale Variante mit Aufpreis konfigurierbar).
 #
-# `bauform` ist optional und benennt eine geteilte parametrische Quelle.
+# `bauform` ist optional und benennt eine geteilte Bauform.
 # Baugruppen mit derselben `bauform` sind dasselbe Ding in anderen Größen
 # INNERHALB EINES PRODUKTS – enthält ein Sideboard drei verschieden breite
 # Schubladen, sind das A002, A003, A004 mit
 # `bauform = "schublade"`. Die IDs bleiben damit flach und stabil, und die
-# Bauanleitung beschreibt die Schublade einmal.
+# Schublade bekommt eine gemeinsame Bauanleitung
+# (docs/de/build-guide-A002-<kurzname>.md).
 #
 # `kurzname` ist der Dateinamens-Teil: klein, ASCII, Wörter mit Bindestrich.
 # Quelle ist die Tabelle "Dateinamen" der INSTRUCTIONS.md. Ein eigenes Feld,

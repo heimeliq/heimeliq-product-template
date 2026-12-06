@@ -81,11 +81,11 @@ heimeliq-product-template/
 ├── changelog.md               ← Versions-Historie des Produkts (klein!)
 ├── docs/de/
 │   ├── story.md               ← Hintergrund, Inspiration, Material
-│   ├── build-guide.md         ← Werkstatt-Bauanleitung (Referenzvariante, erzeugt)
+│   ├── build-guide.md         ← Werkstatt-Bauanleitung (V001): Einstieg und Baugruppe A001
+│   ├── build-guide-A002-<kurzname>.md ← je weitere Baugruppe eine eigene Anleitung
 │   ├── assembly.md            ← Endkunden-Montage (für Käufer)
-│   ├── bom.md                 ← Lesbare Stückliste (Referenzvariante, erzeugt)
+│   ├── bom.md                 ← Lesbare Stückliste (V001)
 │   ├── care.md                ← Pflegehinweise
-│   ├── parametrisch/          ← Vorlagen mit {{ … }}, aus denen build-guide.md und bom.md entstehen
 │   └── *.images/              ← Bilder, die zur jeweiligen .md gehören
 ├── cad/
 │   ├── source/                ← FreeCAD-Originaldateien (.FCStd)
@@ -163,11 +163,9 @@ Die Produktvariante darf frei sein, weil sie Bauteile **auswählt**, statt sie z
 
 `validate.yml` prüft das. Eine **Anzahl ist dabei eine Zahl wie jede andere**: `FaecherMitte = 4` ist ein gültiger Parameter. Ein breiteres Sideboard mit einer Zwischenwand mehr bleibt damit eine Variante – die Teileliste wird länger, der Schlüsselsatz nicht.
 
-Daraus folgt eine dreistufige Dokumentation:
+Dokumentiert wird trotzdem **nur eine** Variante: die Referenzvariante `V001`, das Produkt, das tatsächlich gebaut wurde. `heimeliq.toml` → `[variants]` → `reference` benennt sie explizit (nicht implizit die erste Option). `okh.toml` → `outer-dimensions`, `docs/de/bom.md` und die Bauanleitung beziehen sich auf sie. Es gibt keine Bauanleitung je Variante und keine Vorlagen mit Platzhaltern: Wer eine andere Größe baut, nimmt die Maße aus dem Modell und folgt derselben Anleitung.
 
-1. **Parametrische Quelle** – `docs/de/parametrisch/*.tpl.md`. Benannte Werte statt Zahlen, gilt für alle Varianten. Die Vorlagen enthalten keine Logik; abgeleitete Maße werden als fertiger benannter Wert eingesetzt, nicht im Template gerechnet.
-2. **Referenzvariante** – genau **eine** Variante, ausgerechnet und committet unter `docs/de/build-guide.md` und `docs/de/bom.md`. Sie hält das Repo auch ohne Generator lesbar. `heimeliq.toml` → `[variants]` → `reference` benennt sie explizit (nicht implizit die erste Option). `okh.toml` → `outer-dimensions` und alle Zahlen in den `docs/de/*.md` beziehen sich auf sie.
-3. **Weitere Varianten** – später als Release-Artefakt aus der parametrischen Quelle erzeugt. Nicht Teil des Repos.
+Die Bauanleitung schreibt deshalb **keine Bauteilmaße ab**, sondern verweist auf die Zeichnungen in `cad/exports/` und auf `docs/de/bom.md`. Im Text stehen nur Werkstattwerte, die keine Zeichnung zeigt — Maschineneinstellungen, Körnungen, Zähnezahlen, konstruktive Konstanten wie 45°.
 
 Ein Produkt ohne Größenauswahl hat genau eine `[[variants.option]]`, die zugleich `reference` ist (n = 1). Kein Sonderfall.
 
@@ -181,9 +179,7 @@ Eine Option kann eine **eigene FreeCAD-Datei** haben, die die Baugruppen verlink
 
 Die V-Datei verlinkt die Baugruppen **als FCStd**, nicht ihre STEP- oder STL-Exporte: Ein importierter STEP ist ein toter Solid, ein STL ein Netz. Der Link zieht jede Änderung nach — und bricht, wenn eine Baugruppen-Datei umbenannt wird. Deshalb stehen die Dateinamen fest (`kurzname`, siehe unten).
 
-Die Schlüssel in `[[variants.option]].parameter` sind **identisch mit den Alias-Namen der Zellen im FreeCAD-Spreadsheet**. Derselbe Name adressiert dieselbe Größe in CAD und Doku. Dort stehen nur die freien **Eingangswerte** – Bauteilmaße und Stückzahlen leitet der Generator daraus ab und werden nicht doppelt gepflegt.
-
-Einen Generator gibt es noch nicht. Bis dahin werden die Referenzvarianten-Dateien von Hand gepflegt; ihr Kopfhinweis („nicht von Hand ändern") gilt für die Zeit danach.
+Die Schlüssel in `[[variants.option]].parameter` sind **identisch mit den Alias-Namen der Zellen im FreeCAD-Spreadsheet**. Derselbe Name adressiert dieselbe Größe in CAD und Doku. Dort stehen nur die freien **Eingangswerte** – Bauteilmaße und Stückzahlen folgen im Modell daraus und werden hier nicht doppelt gepflegt.
 
 ## Baugruppen-Konzept
 
@@ -192,11 +188,12 @@ Jedes heimeliq-Produkt ist als Hierarchie von Baugruppen modelliert:
 - Eine **Baugruppe** ist, was sich als Einheit gegenüber den anderen bewegt oder getrennt montiert wird — Korpus, Tür, Schublade, Deckel. Nicht „was verleimt ist": Ein Klappdeckel ist ein einzelnes Brett und trotzdem eine eigene Baugruppe, weil er sich bewegt; ein fest verschraubter Innenboden ist keine, sondern ein Bauteil des Korpus.
 - **`A001`** ist die erste davon, nicht „das Produkt". Das Produkt ist das Repo und hat keine A-Nummer: Bei einer Box mit Klappdeckel ist `A001` der Korpus, `A002` der Deckel, und das Produkt ist beides zusammen.
 - Vergeben wird in Entstehungsreihenfolge, nie umnummeriert. Sub-Baugruppen referenzieren ihre Eltern-Baugruppe über das Feld `parent`.
-- **Eine Variante ist nie eine Baugruppe.** Ein Sideboard in 1200 und eines in 1600 sind dieselbe Konstruktion mit anderen Zahlen — sie teilen Baugruppen, Bauteile und Bauanleitung. Varianten stehen unter `[variants]`, nicht unter `[[assemblies]]`.
+- **Eine Variante ist nie eine Baugruppe.** Ein Sideboard in 1200 und eines in 1600 sind dieselbe Konstruktion mit anderen Zahlen — sie teilen Baugruppen und Bauteile, und gebaut wird nach derselben Anleitung. Varianten stehen unter `[variants]`, nicht unter `[[assemblies]]`.
 - Jedes Bauteil gehört zu genau einer Baugruppe und trägt deren Präfix in der ID (`A001.S001`, `A002.E001` usw.).
 - **Beschläge gehören dem angebauten Teil**: Die Tür bringt ihre Scharniere mit, die Schublade ihre Schienen, der Deckel seine Dübel. So folgt die Stückzahl dem Bauteil, statt von Hand mitgezählt zu werden.
 - `optional = true` markiert eine Baugruppe als Erweiterung. Solche Baugruppen werden später im Shop zu konfigurierbaren Varianten mit Aufpreis.
-- `bauform` ist optional und benennt eine geteilte parametrische Quelle. Baugruppen mit derselben `bauform` sind dasselbe Ding in anderen Größen **innerhalb eines Produkts**: Enthält ein Sideboard drei verschieden breite Schubladen, sind das `A002`, `A003`, `A004` mit `bauform = "schublade"`, und die Bauanleitung beschreibt die Schublade einmal. Das ist kein Varianten-Mechanismus.
+- `bauform` ist optional und benennt eine geteilte Bauform. Baugruppen mit derselben `bauform` sind dasselbe Ding in anderen Größen **innerhalb eines Produkts**: Enthält ein Sideboard drei verschieden breite Schubladen, sind das `A002`, `A003`, `A004` mit `bauform = "schublade"`, und die Schublade bekommt eine gemeinsame Bauanleitung. Das ist kein Varianten-Mechanismus.
+- **Je Baugruppe eine Bauanleitung.** `docs/de/build-guide.md` ist der Einstieg und beschreibt `A001`; jede weitere Baugruppe bekommt `docs/de/build-guide-A00n-<kurzname>.md` mit eigenem `.images/`-Ordner. Baugruppen mit derselben `bauform` teilen sich eine Datei.
 
 **Konvention für FreeCAD-Dateien**: Jede Baugruppe ist eine eigene `.FCStd`-Datei, benannt `<ID>-<slug>-<kurzname>.FCStd`; ihre Exporte heißen genauso. Den Kurznamen (klein, ASCII, Wörter mit Bindestrich) legt der Mensch fest, er steht als `kurzname` in `[[assemblies]]` bzw. an der Option. Beispiel:
 

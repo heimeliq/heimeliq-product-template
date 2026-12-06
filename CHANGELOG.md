@@ -9,6 +9,48 @@ Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
   Änderungen. Was bestehende Repos dann tun müssen, steht in `MIGRATIONS.md`.
 - **PATCH** (`0.0.x`): Tippfehler, Klarstellungen, Bug-Fixes, kein strukturelles Update.
 
+## [0.11.0] – 2026-12-06 – One build guide, written in the workshop
+
+Breaking, and in `0.x` that is a MINOR. `MIGRATIONS.md` says what to do.
+
+The first build guides were dictated in the workshop and written down as they
+went. Two things became clear: placeholders for every number made the text hard
+to dictate and hard to read, and the numbers were already in the drawings. And
+what helped most were working rules for whoever takes the dictation.
+
+**Removed:**
+
+- `docs/de/parametrisch/` with `build-guide.tpl.md` and `bom.tpl.md`, and with
+  them the idea of a generator. There is one build guide: the one V001 was built
+  with. Other variants get neither a parts list nor a build guide of their own.
+- The estimated working time. It could hardly be measured while several jobs ran
+  side by side.
+
+**Changed:**
+
+- `docs/de/build-guide.md` is rewritten as a skeleton for dictation:
+  - a comment block with working rules for the dictation bot: photo markers with
+    the device time, a clock photo per session, sorting by build order rather
+    than by time, short follow-up questions, checking computed values, and a
+    summary of the working notes at the end of every session;
+  - part dimensions are no longer copied into the text but referenced in the
+    drawings under `cad/exports/` and in `bom.md`; only workshop values stay
+    (machine settings, grits, tooth counts, 45°);
+  - an overview table (difficulty, joints, material, tools, people) and a table
+    of assemblies with links to their guides and drawings;
+  - fixed sections for fitting holes, edges and sanding, back panel, glue
+    squeeze-out, joint repair, surface finish with a safety note on oily rags,
+    and joining the assemblies;
+  - one format for call-outs: `Hinweis`, `Tipp`, `Sicherheit`, with recurring
+    building blocks; fixed terminology;
+  - a closing section of working notes (photos, deviations from the model, open
+    points) that is cleared when the guide is finalised.
+- **One guide per assembly**: `build-guide.md` is the entry point and covers
+  `A001`; every further assembly gets `build-guide-A00n-<kurzname>.md` with its
+  own images folder. Assemblies sharing a `bauform` share a guide.
+- `bom.md` is a hand-kept parts list of V001; `assembly.md`, `README.md`,
+  `heimeliq.toml` and the schema descriptions no longer mention a generator.
+
 ## [0.10.1] – 2026-09-27 – A variant may do without a Kurzname
 
 `V001` is the product itself, so `V001-<slug>.FCStd` is a fitting name. 0.10.0

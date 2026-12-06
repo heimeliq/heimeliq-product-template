@@ -121,7 +121,7 @@
                 "minLength": 1
               },
               "parameter": {
-                "description": "Freie Eingangswerte: Alias-Name der FreeCAD-Spreadsheet-Zelle -> Zahl. Bauteilmaße und Stueckzahlen stehen hier NICHT - die leitet der Generator daraus ab. Der Schluesselsatz ist ueber alle Optionen identisch; ausgenommen sind Optionen mit V-Nummer ab V002.",
+                "description": "Freie Eingangswerte: Alias-Name der FreeCAD-Spreadsheet-Zelle -> Zahl. Bauteilmaße und Stueckzahlen stehen hier NICHT - sie folgen im Modell daraus. Der Schluesselsatz ist ueber alle Optionen identisch; ausgenommen sind Optionen mit V-Nummer ab V002.",
                 "type": "object",
                 "additionalProperties": { "type": "number" }
               },
@@ -165,7 +165,7 @@
           "name": { "type": "string", "minLength": 2 },
           "description": { "type": "string" },
           "bauform": {
-            "description": "Optional: benennt eine geteilte parametrische Quelle. Baugruppen mit derselben bauform sind dasselbe Ding in anderen Größen (z. B. drei verschieden breite Schubladen als A002/A003/A004 mit bauform = 'schublade') und werden in der Bauanleitung einmal beschrieben.",
+            "description": "Optional: benennt eine geteilte Bauform. Baugruppen mit derselben bauform sind dasselbe Ding in anderen Größen (z. B. drei verschieden breite Schubladen als A002/A003/A004 mit bauform = 'schublade') und teilen sich eine Bauanleitung.",
             "type": "string",
             "pattern": "^[a-z][a-z0-9-]*$"
           },
