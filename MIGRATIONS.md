@@ -15,6 +15,54 @@ Bestehende Repos werden nicht automatisch migriert – Stabilität geht vor.
 
 ---
 
+## 0.10.1 → 0.11.0
+
+**Brechend.** Die parametrische Doku-Schicht entfällt: Es gibt genau eine
+Bauanleitung, die von V001, und sie schreibt keine Bauteilmaße ab, sondern
+verweist auf die Zeichnungen in `cad/exports/` und auf `bom.md`. Weitere
+Baugruppen bekommen eigene Anleitungen. Der Zeitaufwand wird nicht mehr erfasst.
+
+### Was zu tun ist
+
+1. **`docs/de/parametrisch/` löschen** (`build-guide.tpl.md`, `bom.tpl.md`). Hat
+   die Vorlage dort Text bekommen, der in `build-guide.md` fehlt, ihn vorher
+   übernehmen.
+2. **`docs/de/bom.md`**: den Kopfkommentar „ERZEUGT … NICHT von Hand ändern“ durch
+   den der Vorlage ersetzen und „Variante: …“ zu „Variante V001“ machen.
+   Verbliebene `{{ … }}` durch die Werte aus dem Modell ersetzen.
+3. **`docs/de/build-guide.md`**:
+   - den Kopfkommentar durch die *Arbeitsanweisung für den Diktat-Bot* aus der
+     Vorlage ersetzen, solange die Anleitung noch diktiert wird; ist sie fertig,
+     Kommentar ersatzlos löschen;
+   - `{{ … }}` nicht durch Zahlen ersetzen, sondern durch Verweise auf die
+     Zeichnung bzw. `bom.md`. Nur Werkstattwerte (Einstellungen, Körnungen,
+     Zähnezahlen, 45°) bleiben als Zahl im Text;
+   - die Zuschnitttabelle streichen und auf `bom.md` verweisen;
+   - *Geschätzter Zeitaufwand* und die Zeile *Zeitaufwand* der Übersicht
+     streichen;
+   - Übersichtstabelle, Abschnitt *Baugruppen* und fehlende Abschnitte
+     (*Bohrungen für Beschläge*, *Kanten brechen und Schleifen*, *Leimreste
+     entfernen*, *Fugen ausbessern*, *Oberfläche* mit Sicherheitshinweis,
+     *Zusammenbau der Baugruppen*) nach der Vorlage ergänzen, soweit sie
+     zutreffen;
+   - Hinweisboxen auf `> **Hinweis:**`, `> **Tipp:**`, `> **Sicherheit:**`
+     vereinheitlichen.
+4. **Weitere Baugruppen auslagern**: Abschnitte „Baugruppe A00n: …“ nach
+   `docs/de/build-guide-A00n-<kurzname>.md` verschieben, ihre Bilder nach
+   `docs/de/build-guide-A00n-<kurzname>.images/`, und in `build-guide.md` in der
+   Tabelle *Baugruppen* verlinken.
+5. **`docs/de/assembly.md`**: den Kasten „Diese Datei ist nicht parametrisch“
+   durch „Teile-IDs statt Maße“ aus der Vorlage ersetzen.
+6. `heimeliq.schema.json` aus der Vorlage übernehmen (nur Beschreibungen
+   geändert), `heimeliq-template-version = "0.11.0"` setzen.
+
+Steckt die Anleitung noch im Diktat-Rohzustand (FOTO-Marker, unbenannte Fotos),
+erledigt der Finalisierungs-Prompt in
+`instructions/reference/workflow-phases.md`, Phase 4, Schritt 6b, die Punkte 3
+und 4 gleich mit.
+
+---
+
 ## 0.10.0 → 0.10.1
 
 Kein Breaking Change. Der `kurzname` an einer Option mit V-Nummer ist optional;

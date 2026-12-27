@@ -1,13 +1,12 @@
 <!--
-  ERZEUGT aus docs/de/parametrisch/bom.tpl.md – NICHT von Hand ändern.
-  Diese Datei zeigt die Referenzvariante (heimeliq.toml -> [variants] ->
-  reference). Struktur- oder Textänderungen gehören in die Vorlage; die
-  Zahlen setzt der Generator aus den Variantenparametern ein.
-  Solange keine Referenzvariante ausgerechnet ist, stehen hier FIXME.
+  Stückliste der Variante V001 – des Produkts, das gebaut und in
+  build-guide.md beschrieben ist. Von Hand gepflegt; die Maße kommen aus dem
+  Modell (Spreadsheet `Parameters`) und müssen zur Zeichnung in cad/exports/
+  passen.
 -->
 # Stückliste – FIXME Produktname
 
-*Variante: FIXME. Lesbare Stückliste für Menschen. Die maschinenlesbare
+*Variante V001. Lesbare Stückliste für Menschen. Die maschinenlesbare
 Variante ergibt sich aus den `[[part]]`-Einträgen in `okh.toml` (eigene
 Teile) und den `[[external_parts]]`-Einträgen in `heimeliq.toml` (Drittteile).*
 
