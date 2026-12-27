@@ -9,6 +9,26 @@ Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
   Änderungen. Was bestehende Repos dann tun müssen, steht in `MIGRATIONS.md`.
 - **PATCH** (`0.0.x`): Tippfehler, Klarstellungen, Bug-Fixes, kein strukturelles Update.
 
+## [0.12.0] – 2026-12-27 – Product repos move to CERN-OHL-W-2.0
+
+Product repos created from this template are now licensed under CERN-OHL-W-2.0
+(weakly reciprocal) instead of CERN-OHL-S-2.0 (strongly reciprocal). The template
+itself stays under MIT. `MIGRATIONS.md` says what existing repos have to do.
+
+Changes to a product still have to be shared under the same licence. Parts that
+only connect to it through a documented interface may carry another one.
+
+**Changed:**
+
+- `LICENSE.example` carries the full, unmodified licence text below a copyright
+  line, instead of a German summary that pointed to it.
+- `README.example.md`: badge, licence section, link, and what the licence asks of
+  whoever passes on plans, changes or finished pieces.
+- `okh.toml`, `REUSE.toml`, `README.md` and the note in `LICENSE` name the new
+  licence.
+
+Releases published under CERN-OHL-S-2.0 keep that licence.
+
 ## [0.11.0] – 2026-12-06 – One build guide, written in the workshop
 
 Breaking, and in `0.x` that is a MINOR. `MIGRATIONS.md` says what to do.

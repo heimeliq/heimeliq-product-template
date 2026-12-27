@@ -27,7 +27,7 @@ name = "FIXME Produktname"
 repo = "https://github.com/heimeliq/FIXME-<series>-<type>"
 
 # --- Lizenz ---
-license = "CERN-OHL-S-2.0"
+license = "CERN-OHL-W-2.0"
 licensor = "FIXME Vorname Nachname (FIXME-nickname) <FIXME@heimeliq.de>"
 
 # --- Beschreibung ---

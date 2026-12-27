@@ -2,7 +2,7 @@
 
 > FIXME ein- bis zweisätzige Beschreibung – was ist es, was macht es besonders.
 
-[![Lizenz: CERN-OHL-S-2.0](https://img.shields.io/badge/Lizenz-CERN--OHL--S--2.0-blue)](LICENSE)
+[![Lizenz: CERN-OHL-W-2.0](https://img.shields.io/badge/Lizenz-CERN--OHL--W--2.0-blue)](LICENSE)
 [![heimeliq](https://img.shields.io/badge/heimeliq-FIXME--serie-green)](https://heimeliq.de/produkte/FIXME-serie)
 [![Status](https://img.shields.io/badge/Status-FIXME--status-orange)](#)
 
@@ -162,7 +162,7 @@ Dieses Produkt kann auch fertig gebaut bei heimeliq bestellt werden: <https://he
 
 ## Open Source / Selber bauen
 
-Du darfst dieses Produkt nach den Plänen in diesem Repository **selbst bauen oder bauen lassen**, **modifizieren** und **weitergeben**. Die einzige Auflage: Wenn du Änderungen weitergibst, müssen sie wieder unter derselben Lizenz (CERN-OHL-S-2.0) verfügbar sein. Damit bleibt das Wissen frei.
+Du darfst dieses Produkt nach den Plänen in diesem Repository **selbst bauen oder bauen lassen**, **modifizieren** und **weitergeben**. Wenn du die Pläne, Änderungen daran oder danach gebaute Stücke weitergibst, müssen die Pläne samt deiner Änderungen unter derselben Lizenz (CERN-OHL-W-2.0) verfügbar sein. Damit bleibt das Wissen frei. Eigene Teile, die nur über eine dokumentierte Schnittstelle an dieses Produkt anschließen, darfst du unter eine andere Lizenz stellen.
 
 Wenn du dieses Produkt gebaut hast – ob nach Original oder mit Änderungen – freue ich mich über ein Foto und eine Rückmeldung: FIXME@heimeliq.de.
 
@@ -170,7 +170,7 @@ Wenn du dieses Produkt gebaut hast – ob nach Original oder mit Änderungen –
 
 ## Lizenz
 
-Dieses Produkt und seine Dokumentation stehen unter [CERN-OHL-S-2.0](LICENSE).
+Dieses Produkt und seine Dokumentation stehen unter [CERN-OHL-W-2.0](LICENSE).
 
 **Keine Gewährleistung für die Richtigkeit der Maße – vor dem Zuschnitt bitte nachmessen.**
 
@@ -181,4 +181,4 @@ Dieses Produkt und seine Dokumentation stehen unter [CERN-OHL-S-2.0](LICENSE).
 - heimeliq-Webseite: <https://heimeliq.de>
 - Serie FIXME-serie: <https://heimeliq.de/produkte/FIXME-serie>
 - Open Know-How Standard: <https://github.com/iop-alliance/OpenKnowHow>
-- CERN Open Hardware Licence: <https://ohwr.org/cern_ohl_s_v2.txt>
+- CERN Open Hardware Licence: <https://ohwr.org/cern_ohl_w_v2.txt>

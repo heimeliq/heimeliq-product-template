@@ -27,5 +27,5 @@ SPDX-License-Identifier: MIT
 Hinweis: Diese MIT-Lizenz gilt fuer das heimeliq Product Template selbst
 (Struktur, Schemas, Workflow-Dateien, Beispiel-Markdown-Vorlagen). Sie gilt
 NICHT fuer Moebel-Repositories, die aus dieser Vorlage erzeugt werden - diese
-stehen unter CERN-OHL-S-2.0 (siehe LICENSE.example). Beim Anlegen eines neuen
+stehen unter CERN-OHL-W-2.0 (siehe LICENSE.example). Beim Anlegen eines neuen
 Moebel-Repos wird LICENSE durch den Inhalt von LICENSE.example ersetzt.

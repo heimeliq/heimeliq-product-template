@@ -10,7 +10,7 @@ Jedes Holz-Produkt oder -Accessoire von heimeliq lebt in einem eigenen Git-Repos
 | --- | --- |
 | OKH-Manifest | `2.4` |
 | Lizenz dieses Templates | `MIT` |
-| Lizenz daraus erzeugter Produkt-Repos | `CERN-OHL-S-2.0` |
+| Lizenz daraus erzeugter Produkt-Repos | `CERN-OHL-W-2.0` |
 
 Die Template-Version wird in jedem aus dieser Vorlage erzeugten Produkt-Repo in der `heimeliq.toml` festgehalten (`heimeliq-template-version`). Damit ist nachvollziehbar, auf welchem Vorlagen-Stand das Produkt-Repo basiert.
 
@@ -19,16 +19,16 @@ Die Template-Version wird in jedem aus dieser Vorlage erzeugten Produkt-Repo in 
 Diese Vorlage trennt bewusst zwei Lizenzen:
 
 - **Das Template selbst** (Struktur, Schemas, Workflow-Dateien, Beispiel-Markdown-Vorlagen) steht unter **MIT**. Andere können daraus eigene Hardware-Doku-Templates ableiten – auch ohne Bezug zu heimeliq.
-- **Produkt-Repos**, die aus dieser Vorlage erzeugt werden, stehen unter **CERN-OHL-S-2.0** (strongly reciprocal Open Hardware Licence). Wer ein Produkt weiterentwickelt, muss die Weiterentwicklung wieder offen unter derselben Lizenz teilen.
+- **Produkt-Repos**, die aus dieser Vorlage erzeugt werden, stehen unter **CERN-OHL-W-2.0** (weakly reciprocal Open Hardware Licence). Wer ein Produkt weiterentwickelt und weitergibt, muss die Weiterentwicklung wieder offen unter derselben Lizenz teilen. Eigene Teile, die nur über eine dokumentierte Schnittstelle daran anschließen, dürfen unter einer anderen Lizenz stehen.
 
 Konkret heißt das im Repo:
 
 | Datei im Template | Wird im Produkt-Repo zu | Lizenz |
 | --- | --- | --- |
 | `LICENSE` | _entfällt_ | MIT (gilt nur fürs Template) |
-| `LICENSE.example` | `LICENSE` | CERN-OHL-S-2.0 |
+| `LICENSE.example` | `LICENSE` | CERN-OHL-W-2.0 |
 | `README.md` | _entfällt_ | MIT (diese Datei hier) |
-| `README.example.md` | `README.md` | CERN-OHL-S-2.0 |
+| `README.example.md` | `README.md` | CERN-OHL-W-2.0 |
 
 ## Was ist heimeliq?
 
@@ -69,9 +69,9 @@ Mindestens zu ersetzen:
 ```
 heimeliq-product-template/
 ├── README.md                  ← diese Datei (erklärt das Template, MIT)
-├── README.example.md          ← wird im Produkt-Repo zu README.md (CERN-OHL-S)
+├── README.example.md          ← wird im Produkt-Repo zu README.md (CERN-OHL-W)
 ├── LICENSE                    ← MIT (für das Template)
-├── LICENSE.example            ← wird im Produkt-Repo zu LICENSE (CERN-OHL-S-2.0)
+├── LICENSE.example            ← wird im Produkt-Repo zu LICENSE (CERN-OHL-W-2.0)
 ├── CHANGELOG.md               ← Versions-Historie dieser Vorlage
 ├── MIGRATIONS.md              ← Anleitung zum Migrieren älterer Produkt-Repos
 ├── REUSE.toml                 ← Datei-Lizenzangaben (reuse.software-konform)
@@ -218,4 +218,4 @@ Verbesserungsvorschläge an diesem Template sind willkommen. Issues und Pull Req
 
 ## Lizenz
 
-Dieses Template steht unter [MIT](LICENSE). Daraus erzeugte Produkt-Repos stehen unter [CERN-OHL-S-2.0](LICENSE.example).
+Dieses Template steht unter [MIT](LICENSE). Daraus erzeugte Produkt-Repos stehen unter [CERN-OHL-W-2.0](LICENSE.example).

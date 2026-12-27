@@ -15,6 +15,37 @@ Bestehende Repos werden nicht automatisch migriert – Stabilität geht vor.
 
 ---
 
+## 0.11.0 → 0.12.0
+
+**Lizenzwechsel.** Produkt-Repos stehen ab jetzt unter CERN-OHL-W-2.0 statt
+CERN-OHL-S-2.0. An Konstruktion und Struktur ändert sich nichts. Bereits
+veröffentlichte Releases behalten ihre Lizenz; Tags und alte Changelog-Einträge
+werden nicht umgeschrieben.
+
+Voraussetzung: Alle Urheber des Repos stimmen dem Wechsel zu.
+
+### Was zu tun ist
+
+1. **`LICENSE`** durch `LICENSE.example` der Vorlage ersetzen und die
+   Copyright-Zeile übernehmen. Der Lizenztext darunter bleibt unverändert.
+2. **`README.md`**: Badge, Abschnitte *Open Source / Selber bauen* und *Lizenz*
+   sowie den Lizenz-Link aus `README.example.md` übernehmen.
+3. **`okh.toml`** (`license`) und **`REUSE.toml`** (Kommentar und
+   `SPDX-License-Identifier`) auf `CERN-OHL-W-2.0` setzen.
+4. **`cad/source/*.FCStd`**: `License` und `LicenseURL` des Dokuments und das
+   Feld `copyright` im Schriftfeld jedes TechDraw-Blattes, auch in der
+   eingebetteten Blattvorlage.
+5. **`cad/exports/`**: STEP, STL und SVG tragen Lizenz und URL im Dateikopf bzw.
+   Schriftfeld. Neu exportieren oder dort ersetzen.
+6. **Gegenprobe:** `CERN-OHL-S`, `CERN--OHL--S` und `cern_ohl_s` kommen außerhalb
+   des Changelogs und des Lizenztextes nicht mehr vor. FCStd-Dateien sind
+   ZIP-Archive, eine Textsuche sieht nicht hinein.
+7. `heimeliq-template-version = "0.12.0"` setzen — nur, wenn das Repo auf 0.11.0
+   steht. Der Lizenzwechsel geht auch ohne die übrigen Migrationen; dann bleibt
+   die Version, wie sie ist.
+
+---
+
 ## 0.10.1 → 0.11.0
 
 **Brechend.** Die parametrische Doku-Schicht entfällt: Es gibt genau eine
